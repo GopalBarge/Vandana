@@ -3,6 +3,7 @@ package com.vanni.us.dto;
 import com.vanni.us.constants.Gender;
 import lombok.*;
 import io.swagger.v3.oas.annotations.media.Schema;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.time.LocalDateTime;
 import java.util.Set;
@@ -17,6 +18,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @Schema(description = "User information")
 public class UserDTO {
 
@@ -49,6 +51,10 @@ public class UserDTO {
 
     @Schema(description = "User company details")
     private CompanyDTO company;
+    @Schema(description = "User company name")
+    private String companyName;
+    @Schema(description = "User company website")
+    private String companyWebsite;
 
     @Schema(description = "User roles", example = "[\"ADMIN\", \"USER\"]")
     private Set<RoleDTO> roles;

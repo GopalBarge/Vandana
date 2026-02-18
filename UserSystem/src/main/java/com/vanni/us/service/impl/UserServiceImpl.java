@@ -1,5 +1,6 @@
 package com.vanni.us.service.impl;
 
+import com.vanni.us.dto.UserDTO;
 import com.vanni.us.entity.User;
 import com.vanni.us.repository.UserRepository;
 import com.vanni.us.service.UserService;
@@ -10,6 +11,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.vanni.us.mapper.UserMapper;
 
 import java.util.List;
 import java.util.Optional;
@@ -21,6 +23,16 @@ import java.util.Optional;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
+
+    @Override
+    public Optional<UserDTO> createUser(UserDTO userDTO) {
+        log.info("Creating user with email: {}", userDTO.getEmail());
+         User user = userMapper.toEntity(userDTO);
+        User saverUser=userRepository.save(user);
+        UserDTO result=userMapper.toDTO(saverUser) ;
+        return Optional.of(result);
+    }
 
     @Override
     public User create(User user) {

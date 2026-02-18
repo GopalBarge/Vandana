@@ -2,6 +2,7 @@ package com.vanni.us.dto;
 
 import lombok.*;
 import io.swagger.v3.oas.annotations.media.Schema;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 /**
  * Data Transfer Object for Company entity.
@@ -11,6 +12,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @Schema(description = "Company information")
 public class CompanyDTO {
 

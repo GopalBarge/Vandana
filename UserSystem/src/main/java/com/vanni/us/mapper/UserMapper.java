@@ -20,6 +20,9 @@ public interface UserMapper {
      */
     @Mapping(target = "orderCount", expression = "java(user.getOrders() != null ? (long) user.getOrders().size() : 0L)")
     @Mapping(target = "totalOrderAmount", expression = "java(calculateTotalOrderAmount(user.getOrders()))")
+    //@Mapping(target = "company", ignore = true)
+    @Mapping(target = "companyName", source = "company.name")
+    @Mapping(target = "companyWebsite", source = "company.website")
     UserDTO toDTO(User user);
 
     /**

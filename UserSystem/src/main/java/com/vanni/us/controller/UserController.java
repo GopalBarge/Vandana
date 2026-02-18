@@ -18,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
@@ -32,11 +33,11 @@ public class UserController {
 
     @PostMapping
     @Operation(summary = "Create a new user", description = "Create a new user with provided details")
-    public ResponseEntity<ApiResponse<UserDTO>> createUser(@RequestBody User user) {
+    public ResponseEntity<ApiResponse<UserDTO>> createUser(@RequestBody UserDTO user) {
         log.info("Creating new user with email: {}", user.getEmail());
-        User createdUser = userService.create(user);
+        Optional<UserDTO> createdUser = userService.createUser(user);
         return ResponseEntity.status(HttpStatus.CREATED)
-            .body(ApiResponse.success("User created successfully", userMapper.toDTO(createdUser)));
+            .body(ApiResponse.success("User created successfully", createdUser.orElse(null)));
     }
 
     @GetMapping("/{id}")
